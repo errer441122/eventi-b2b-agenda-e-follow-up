@@ -1,0 +1,17 @@
+﻿Numero;Data;Cliente;Partita IVA;Email;Tipo;Importo;Rif. ordine
+9001;10/02/2026;Azienda Alfa;01234500005;;Ordine;6200;
+9002;20/06/2026;Azienda Alfa;01234500005;;Ordine;9800;
+9003;15/07/2026;Azienda Beta;;compras@beta.example;Ordine;24000;
+9004;03/03/2025;Azienda Xi;01234520003;;Ordine;5100;
+9005;30/06/2026;Azienda Xi;01234520003;;Ordine;3000;
+9006;09/06/2026;Azienda Lambda;;einkauf@lambda.example;Ordine;38000;
+9007;22/09/2026;Azienda Rho;DE 000000012;einkauf@rho.example;Ordine;52000;
+9008;20/10/2026;Azienda Rho;DE 000000012;einkauf@rho.example;Nota di credito;4000;9007
+9009;01/07/2026;Azienda Sigma;;compras@sigma.example;Ordine;15000;
+9009;03/07/2026;Azienda Sigma;;compras@sigma.example;Annullato;15000;
+9010;05/12/2026;Azienda Upsilon;;compras@upsilon.example;Ordine;31000;
+9011;18/06/2026;Azienda Theta;01234510004;ugo@theta.example;Ordine;4500;
+9012;10/07/2026;Azienda Kappa;01234550000;leone@kappa.example;Ordine;12000;
+9013;02/11/2025;Azienda Psi;01234540001;;Ordine;7300;
+9014;03/08/2026;Azienda Phi;01234530002;;Ordine;2200;
+9015;31/09/2026;Azienda Gamma;01234560009;clara@gamma.example;Ordine;1800;
