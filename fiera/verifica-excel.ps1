@@ -11,6 +11,8 @@ try {
     $desk=$wb.Worksheets.Item('Cambio turno')
     $agenda=$wb.Worksheets.Item('Agenda')
     $turni=$wb.Worksheets.Item('Turni')
+    $walkin=$wb.Worksheets.Item('Senza appuntamento')
+    $programma=$wb.Worksheets.Item('Programma')
     function Check($sheet,$cell,$wanted) {
         $app.Calculate()
         $actual=$sheet.Range($cell).Text
@@ -124,12 +126,70 @@ try {
     Check $desk 'A16' 'Cambio proponibile'
     Check $turni 'K15' ''
 
+    $desk.Range('B6').Value2='V101'
+    $desk.Range('E6').Value2='S02'
+
+    # Un gruppo non si presenta: la riga si chiude e i suoi posti tornano liberi
+    Check $turni 'I7' 2
+    $agenda.Range('E7').Value2='Non arrivata'
+    Check $turni 'I7' 4
+    Check $agenda 'K7' 'Chiusa'
+    Check $agenda 'L7' 'OK'
+    $agenda.Range('E7').Value2='Confermata'
+
+    # Visitatore senza appuntamento, alle 09:45: due persone, tutte le aree
+    $agenda.Range('D6').Value2='S01'
+    Check $walkin 'A8' 'Primo turno: mar 09/03 10:30 · Sala demo A'
+    Check $walkin 'C12' 'S02'
+    Check $walkin 'C13' 'S07'
+    Check $walkin 'C17' 'S10'
+    Check $walkin 'A20' 'Clicca qui per andare alla prima riga libera di Agenda, la 14.'
+    $walkin.Range('E5').Value2='Sala demo B'
+    Check $walkin 'C12' 'S07'
+    Check $walkin 'C14' ''
+    $walkin.Range('E5').ClearContents() | Out-Null
+    # cinque persone: un solo turno le tiene insieme; nove: nessuno
+    $walkin.Range('B5').Value2=[double]5
+    Check $walkin 'C12' 'S08'
+    Check $walkin 'C13' ''
+    $walkin.Range('B5').Value2=[double]9
+    Check $walkin 'A8' 'Nessun turno libero'
+    Check $walkin 'A9' 'Prendi il contatto: entra nel follow-up come raccolto allo stand.'
+    $walkin.Range('B5').ClearContents() | Out-Null
+    Check $walkin 'A8' 'Scrivi quante persone sono'
+    $walkin.Range('B5').Value2=[double]2
+    # più tardi i turni già iniziati spariscono; un turno sospeso non compare mai
+    $desk.Range('E4').Value2=[double](Time 11 15)
+    Check $walkin 'C12' 'S05'
+    $desk.Range('E4').Value2=[double](Time 9 45)
+
+    # Programma del giorno: ordine d'orario, per persona, per giornata
+    Check $programma 'A2' 'Programma di martedì 09/03'
+    Check $programma 'E4' '6 visite, 13 persone'
+    Check $programma 'D7' 'Gruppo Salvia'
+    Check $programma 'D9' 'Gruppo Betulla'
+    Check $programma 'F11' 'Verificare invito'
+    Check $programma 'D13' ''
+    $agenda.Range('D6').Value2='S03'
+    Check $programma 'D7' 'Gruppo Cedro'
+    $agenda.Range('D6').Value2='S01'
+    $programma.Range('D4').Value2='Ada'
+    Check $programma 'E4' '2 visite, 3 persone'
+    Check $programma 'A7' '12:00'
+    $programma.Range('D4').ClearContents() | Out-Null
+    $programma.Range('B4').Value2=[double]($desk.Range('B4').Value2+1)
+    Check $programma 'E4' '1 visita, 3 persone'
+    $programma.Range('B4').ClearContents() | Out-Null
+    $agenda.Range('D6').Value2='S03'
+
     # Dati incoerenti: il desk non propone nulla finche non si correggono
     $desk.Range('B6').Value2='V101'
     $desk.Range('E6').Value2='S02'
     $turni.Range('E8').Value2='x'
     Check $turni 'J8' 'Verificare capienza'
     Check $desk 'A16' 'Rivedere i dati di agenda e turni'
+    Check $walkin 'A8' 'Rivedere i dati di agenda e turni'
+    Check $walkin 'A12' ''
     $turni.Range('E8').Value2=[double]4
     # un secondo turno alla stessa ora, nella stessa area e giornata di S03
     $turni.Range('A16').Value2='S11'
@@ -161,8 +221,18 @@ try {
     Check $agenda 'K14' 'Avvisare visitatore e referente'
     Told 14
     Check $agenda 'K14' 'Entrambi aggiornati'
+    Check $walkin 'A20' 'Clicca qui per andare alla prima riga libera di Agenda, la 15.'
+    # manca solo l'ora: si chiede; vuoti tutti e due: vale l'orologio del PC
     $desk.Range('E4').ClearContents() | Out-Null
     Check $desk 'A16' 'Giorno e ora al desk da verificare'
+    Check $walkin 'A8' 'Giorno e ora al desk da verificare'
+    $desk.Range('B4').ClearContents() | Out-Null
+    $programma.Range('B4').ClearContents() | Out-Null
+    $app.Calculate()
+    if(-not $programma.Range('A2').Text.EndsWith((Get-Date -Format 'dd\/MM'))){throw "Programma: atteso il giorno di oggi, trovato [$($programma.Range('A2').Text)]"}
+    $assertions++
+    if($desk.Range('A16').Text -ceq 'Giorno e ora al desk da verificare'){throw "L'orologio del PC non viene usato"}
+    $assertions++
     "Excel $($app.Version) verified $assertions assertions and the selectors"
 } finally {
     if($wb){$wb.Close($false)}

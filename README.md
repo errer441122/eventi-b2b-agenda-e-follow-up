@@ -2,10 +2,17 @@
 
 > **English summary (full README in Italian below):**
 > - **What it is:** Two macro-free Excel workbooks built for B2B trade shows and in-house open days (simulated data, ready to validate on anonymised event records).
-> - **1. Stand appointments (`fiera/agenda-demo.xlsx`):** Proposes the first free slot in the same area/day without dropping the original booking until confirmed, and automatically flags visitors or hosts who still need an update if a slot shifts (62 automated checks).
-> - **2. Post-event follow-up (`riconciliazione-evento.xlsx`):** Reconciles registrations, attendance, booth scans and CRM consents into four ready-to-hand-off lists — *Sales*, *Events/Materials*, *CRM Review* and *Excluded* — with all routing rules editable in a single *Regole* sheet.
+> - **1. Stand appointments (`fiera/agenda-demo.xlsx`):** Finds the first slot for a group that wants to move or for a walk-in, keeps the original booking until the group says yes, flags visitors or hosts who still need an update, and prints the day's programme per host (95 automated checks).
+> - **2. Post-event follow-up (`riconciliazione-evento.xlsx`):** Reconciles registrations, attendance, booth scans and CRM consents into four ready-to-hand-off lists — *Sales*, *Events/Materials*, *CRM Review* and *Excluded* — then gives each request a deadline and shows who has not called back yet. All rules sit in a single *Regole* sheet (391 automated checks).
 
-**Questo è un esercizio con dati simulati. La prima prova su un evento reale è ancora da fare.** I due fogli mostrano come terrei aggiornata l’agenda di uno stand e come passerei le richieste ai colleghi dopo un evento in sede o una fiera. Si possono provare in Excel in un paio di minuti, senza macro.
+**Questo è un esercizio con dati simulati. La prima prova su un evento reale è ancora da fare.** I due fogli mostrano come terrei aggiornata l’agenda di uno stand, come passerei le richieste ai colleghi dopo un evento in sede o una fiera e come controllerei che qualcuno le abbia richiamate. Si provano in Excel in un paio di minuti, senza macro.
+
+| | Allo stand | Dopo l’evento |
+| --- | --- | --- |
+| **Chi lo usa** | Chi sta al desk | Chi gestisce l’evento nel marketing |
+| **Cosa inserisce** | Turni con capienza e referente, gruppi prenotati | Gli elenchi esportati di iscritti, ingressi e CRM |
+| **Cosa ottiene** | Il turno da proporre, chi avvisare, il programma da stampare | A chi passa ogni richiesta, entro quando, chi è in ritardo |
+| **File** | [agenda-demo.xlsx](fiera/agenda-demo.xlsx?raw=true) | [riconciliazione-evento.xlsx](riconciliazione-evento.xlsx?raw=true) |
 
 ## 1. Allo stand: un gruppo chiede di cambiare orario
 
@@ -18,6 +25,14 @@ Il foglio dice a chi è al desk tre cose:
 - **Cosa proporre.** Il primo turno con posto per tutto il gruppo e un referente presente, nella stessa area e giornata: qui le 11:00.
 - **Cosa non toccare.** Finché il gruppo non accetta, i suoi tre posti delle 10:00 restano occupati.
 - **Chi avvisare.** Dopo il sì, l’agenda mostra se manca ancora il visitatore, il referente della sala o entrambi. Se poi un turno slitta o cambia referente, i gruppi interessati tornano da avvisare. Chi subentra al desk riparte da lì.
+
+Lo stesso file copre altri tre momenti della giornata:
+
+- **Arriva qualcuno senza appuntamento.** Scrivi quante persone sono e leggi i primi turni con posto per tutte.
+- **Comincia la giornata, o cambia l’operatore.** Il *Programma* mette le visite in ordine d’orario, anche di un solo referente, pronte da stampare.
+- **Un gruppo non si presenta.** Con lo stato *Non arrivata* i suoi posti tornano liberi.
+
+![Esempio simulato. Due persone senza appuntamento: il primo turno con posto è alle 10:30 in Sala demo A, seguono altri cinque turni con area, posti liberi e referente.](fiera/senza-appuntamento.png)
 
 **[Scarica il foglio](fiera/agenda-demo.xlsx?raw=true)** · [Provalo in 90 secondi](fiera/README.md#prova-il-cambio-in-90-secondi)
 
@@ -40,14 +55,27 @@ Un contatto nuovo raccolto allo stand, con il consenso, va al commerciale del su
 
 Se un contatto già presente nel CRM rifiuta il follow-up allo stand, una preferenza CRM favorevole apre una revisione. Anche un record CRM con ID mancante passa al team che gestisce i dati prima di essere assegnato.
 
-![Lista operativa con richieste, responsabili, record CRM e prossima azione](assets/anteprima.png)
+![Lista operativa con richieste, responsabili, record CRM, scadenza, situazione e prossima azione](assets/anteprima.png)
+
+## 3. Nei giorni dopo: chi ha richiamato e chi no
+
+Le liste non bastano se nessuno controlla che le richieste vengano richiamate. Nello stesso foglio:
+
+- **Ogni richiesta ha una scadenza.** Le Regole dicono quanti giorni lavorativi servono: due per una demo, tre per un’offerta, cinque per una visita. I giorni di chiusura dell’azienda si possono escludere.
+- **Chi chiama lo scrive una volta sola.** In *Avanzamento* bastano ticket, data e risultato. Un tentativo senza risposta resta aperto.
+- **Il Riepilogo mostra chi è in ritardo.** Qui le due richieste scadute sono entrambe di Paola Gatti: si sa a chi telefonare prima della riunione del lunedì.
+
+![Riepilogo per persona: 22 richieste assegnate, 4 fatte, 16 da fare e 2 in ritardo, entrambe di Paola Gatti. Accanto, com’è finita: 2 appuntamenti fissati e 2 invii di materiali.](assets/riepilogo.png)
+
+Se qualcuno registra una telefonata a un contatto escluso, per esempio chi ha negato il consenso, il foglio lo segnala.
 
 **[Scarica il foglio](riconciliazione-evento.xlsx?raw=true)** · [Come leggerlo e riusarlo](post-evento.md)
 
 ## Perimetro e verifica
 
-- **Stand.** Più giorni e più aree, fino a 150 turni e 300 gruppi. Un operatore alla volta conferma gli spostamenti. [Collaudo del desk](fiera/verifica-excel.ps1): 62 controlli.
-- **Post-evento.** Fino a 500 iscrizioni o contatti, 500 ingressi e 5.000 contatti CRM. Il collaudo ricalcola 26 pratiche, controlla cinque liste CSV e prova modifiche ai dati e alle regole. [Collaudo del follow-up](verifica-post-evento.ps1)
+- **Stand.** Più giorni e più aree, fino a 150 turni e 300 gruppi. Un operatore alla volta conferma gli spostamenti. [Collaudo del desk](fiera/verifica-excel.ps1): 95 controlli.
+- **Post-evento.** Fino a 500 iscrizioni o contatti, 500 ingressi e 5.000 contatti CRM. Il collaudo ricalcola 26 pratiche, controlla cinque liste CSV e prova modifiche ai dati, alle regole e alle date. [Collaudo del follow-up](verifica-post-evento.ps1): 391 controlli.
+- **Senza Excel.** Aperti e ricalcolati in LibreOffice, i due fogli danno gli stessi valori.
 - **Fuori dai fogli.** Due postazioni che modificano insieme la stessa agenda, l’invio delle email e l’aggiornamento del CRM: i fogli preparano le liste, non le spediscono. Fornitori, budget e logistica sono fuori dal perimetro dei due casi.
 
 **Una prova su un evento reale.** Con chi ha gestito un evento, riprenderei tre cambi di orario già chiusi, usando dati anonimizzati. Confronterei il turno proposto e gli avvisi rimasti aperti con le decisioni effettive del desk. Per il follow-up, farei verificare a un commerciale la destinazione di un piccolo campione di richieste e annoterei i casi in cui sceglierebbe diversamente.
