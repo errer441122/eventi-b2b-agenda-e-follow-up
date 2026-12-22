@@ -1,8 +1,8 @@
 # Il foglio post-evento: come leggerlo e riusarlo
 
-[Torna al progetto](../README.md). **[Scarica il foglio](follow-up.xlsx?raw=true)** · [Tre export di partenza](dati/)
+Dettagli del [secondo caso](README.md#2-dopo-levento-a-chi-passa-ogni-richiesta). **[Scarica il foglio](riconciliazione-evento.xlsx?raw=true)** · [Tre export di partenza](dati/)
 
-Per ripetere il collaudo su Windows con Excel desktop, scarica il repository e avvia da questa cartella `.\verifica-excel.ps1` in PowerShell. Lo script apre il foglio in sola lettura, confronta i risultati con i CSV e chiude la sessione senza salvare le modifiche di prova. [Apri lo script](verifica-excel.ps1)
+Per ripetere il collaudo su Windows con Excel desktop, scarica il repository e avvia dalla sua cartella `.\verifica-post-evento.ps1` in PowerShell. Lo script apre il foglio in sola lettura, confronta i risultati con i CSV e chiude la sessione senza salvare le modifiche di prova. [Apri lo script](verifica-post-evento.ps1)
 
 ## Segui quattro decisioni nel file
 
@@ -20,10 +20,6 @@ Nella scheda *Regole* si adattano le categorie di richiesta con la lista e l’a
 Per un contatto raccolto allo stand, un rifiuto esplicito e un permesso confermato in CRM generano **Permessi in conflitto**. Chi gestisce il CRM sospende il follow-up e verifica la preferenza più recente. Se il campo allo stand è vuoto, per i contatti esistenti resta valida la preferenza registrata nel CRM. Una revoca in CRM esclude il contatto dalla lista. Se manca l’ID di un record CRM già trovato, la richiesta in uscita va in revisione per recuperare l’identificativo.
 
 Nel foglio *Follow-up* filtra *Sales* o *Marketing* e copia le sole righe visibili. Il campo **ID CRM** indica il record da aprire, o *Da creare*, e **Prossima azione** dice cosa fare. Per una pratica sospesa, controlla la colonna *Motivo* e risali alle fonti nel foglio *Riscontri*. I CSV su GitHub sono la fotografia del caso pubblicato. Excel ricalcola le decisioni quando cambiano gli input.
-
-## Mesi dopo: gli ordini
-
-Nella scheda **Regole**, celle A31 e A32, scrivi il nome e la data dell’evento. Se la conosci, aggiungi la partita IVA in *Iscrizioni*, colonna J. Il foglio **Per gli ordini** elenca solo chi è passato davvero, già con le colonne che servono a [`ordini-dopo-evento.xlsx`](../3-mesi-dopo/).
 
 ## Cosa dimostra la prova
 

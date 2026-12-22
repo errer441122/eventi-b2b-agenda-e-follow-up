@@ -1,65 +1,53 @@
-# Dalla fiera all'ordine
+# Eventi B2B in Excel: appuntamenti allo stand e follow-up
 
-> **In English:** follow a trade-show contact from the stand to the order. (1) At the stand, a phone page that works offline says what to ask before the visitor leaves, prepares the evening email with their own words in Italian, English or German, and shows which promises are late. (2) The day after, an Excel workbook says who calls whom, checking consent and CRM. (3) Months later, another one says which orders came from companies that were really new. No server, no macros, no AI. All data is invented. [Try the page in English](https://errer441122.github.io/eventi-b2b-agenda-e-follow-up/?lang=en).
+> **English summary (full README in Italian below):**
+> - **What it is:** Two macro-free Excel workbooks built for B2B trade shows and in-house open days (simulated data, ready to validate on anonymised event records).
+> - **1. Stand appointments (`fiera/agenda-demo.xlsx`):** Proposes the first free slot in the same area/day without dropping the original booking until confirmed, and automatically flags visitors or hosts who still need an update if a slot shifts (62 automated checks).
+> - **2. Post-event follow-up (`riconciliazione-evento.xlsx`):** Reconciles registrations, attendance, booth scans and CRM consents into four ready-to-hand-off lists — *Sales*, *Events/Materials*, *CRM Review* and *Excluded* — with all routing rules editable in a single *Regole* sheet.
 
-**Il problema.** Una fiera costa decine di migliaia di euro. Allo stand si promettono offerte, schede e telefonate, e la settimana dopo nessuno ha l'elenco. Mesi dopo qualcuno chiede: *quanti ordini ha portato?* I contatti sono in un file, i clienti nel CRM, gli ordini nel gestionale.
+**Questo è un esercizio con dati simulati. La prima prova su un evento reale è ancora da fare.** I due fogli mostrano come terrei aggiornata l’agenda di uno stand e come passerei le richieste ai colleghi dopo un evento in sede o una fiera. Si possono provare in Excel in un paio di minuti, senza macro.
 
-**Un esempio.** Il 12 maggio Klaus passa allo stand e chiede un'offerta. Il telefono suggerisce di chiedergli il formato e i tempi, in tedesco, finché è lì. La sera l'email è pronta, con la sua frase: *«la nostra vecchia macchina fa solo 80 barrette al minuto»*. Gli abbiamo promesso l'offerta entro il 15: il 19 la pagina dice **in ritardo di 4 giorni**. Intanto il suo nome è già arrivato a Elio, che segue la Germania. A settembre la sua azienda ordina 52.000 €, poi arriva una nota di credito da 4.000. Il foglio collega le tre cose con la partita IVA: 48.000 € da un'azienda nuova.
+## 1. Allo stand: un gruppo chiede di cambiare orario
 
-**[Prova la pagina per lo stand](https://errer441122.github.io/eventi-b2b-agenda-e-follow-up/?lang=it)** · [Scarica il foglio del giorno dopo](2-il-giorno-dopo/follow-up.xlsx?raw=true) · [Scarica il foglio degli ordini](3-mesi-dopo/ordini-dopo-evento.xlsx?raw=true)
+Sono le 09:45. Tre persone prenotate per le 10:00 chiedono di entrare alle 10:30, ma in quel turno restano due posti.
 
-[![La pagina: a sinistra la nota, a destra cosa chiedere e l'email pronta](assets/stand.png)](https://errer441122.github.io/eventi-b2b-agenda-e-follow-up/?lang=it)
+![Esempio simulato. Il gruppo mantiene la visita delle 10:00 e il desk può proporre le 11:00, quando sono disponibili tre posti.](fiera/cambio-turno.png)
 
-[![Riepilogo: 141.500 euro di ordini dopo la fiera, di cui 78.700 da aziende davvero nuove, a fronte di 18.500 euro di costo](assets/ordini.png)](3-mesi-dopo/ordini-dopo-evento.xlsx?raw=true)
+Il foglio dice a chi è al desk tre cose:
 
-> **I dati sono inventati.** Nessuna azienda ha ancora usato la pagina o i fogli. I numeri mostrano come funzionano, non un risultato.
+- **Cosa proporre.** Il primo turno con posto per tutto il gruppo e un referente presente, nella stessa area e giornata: qui le 11:00.
+- **Cosa non toccare.** Finché il gruppo non accetta, i suoi tre posti delle 10:00 restano occupati.
+- **Chi avvisare.** Dopo il sì, l’agenda mostra se manca ancora il visitatore, il referente della sala o entrambi. Se poi un turno slitta o cambia referente, i gruppi interessati tornano da avvisare. Chi subentra al desk riparte da lì.
 
-## I tre momenti
+**[Scarica il foglio](fiera/agenda-demo.xlsx?raw=true)** · [Provalo in 90 secondi](fiera/README.md#prova-il-cambio-in-90-secondi)
 
-| Quando | Cosa entra | Cosa esce |
+Lo stesso metodo vale per una visita in showroom o una dimostrazione durante un open day.
+
+## 2. Dopo l’evento: a chi passa ogni richiesta
+
+Dopo un evento arrivano l’elenco degli iscritti, il registro degli ingressi e i contatti raccolti allo stand. Non ogni nome è una richiesta commerciale: c’è chi entra due volte, chi vuole solo le slide e chi non ha dato il permesso a essere contattato.
+
+Il foglio incrocia questi elenchi con il CRM e divide 26 pratiche in quattro liste pronte da consegnare:
+
+| Lista | A chi va | Righe |
 | --- | --- | --- |
-| **1. Allo stand** · [la pagina](https://errer441122.github.io/eventi-b2b-agenda-e-follow-up/?lang=it), [l'agenda](1-allo-stand/) | Chi passa, cosa chiede, cosa gli promettiamo | Cosa chiedergli adesso, l'email della sera, le promesse in ritardo. L'agenda sposta un gruppo al primo turno libero |
-| **[2. Il giorno dopo](2-il-giorno-dopo/)** · [scarica](2-il-giorno-dopo/follow-up.xlsx?raw=true) | Gli appunti dello stand, iscritti, ingressi, CRM | Chi chiama chi, chi riceve i materiali, chi non va contattato |
-| **[3. Mesi dopo](3-mesi-dopo/)** · [scarica](3-mesi-dopo/ordini-dopo-evento.xlsx?raw=true) | I contatti del foglio 2, il CRM, gli ordini | Quanto hanno ordinato le aziende nuove, e quanto chi comprava già |
+| [Richieste per Sales](liste/richieste-per-sales.csv) | Commerciali: demo, offerte e visite, con chi richiama | 7 |
+| [Materiali da inviare](liste/materiali-da-inviare.csv) | Team eventi | 2 |
+| [Da verificare](liste/revisione.csv) | Chi gestisce il CRM, con il controllo da fare | 13 |
+| [Esclusi](liste/esclusi.csv) | Nessuno, con il motivo | 4 |
 
-Ogni passo prepara l'elenco per il successivo: si copia e si incolla.
+Un contatto nuovo raccolto allo stand, con il consenso, va al commerciale del suo paese con l’indicazione di crearlo nel CRM. Categorie di richiesta, commerciali per paese e diciture del permesso stanno nella scheda **Regole**: si cambiano lì, senza toccare le formule.
 
-## Perché una pagina, e non una app
+Se un contatto già presente nel CRM rifiuta il follow-up allo stand, una preferenza CRM favorevole apre una revisione. Anche un record CRM con ID mancante passa al team che gestisce i dati prima di essere assegnato.
 
-- **In fiera la rete spesso non c'è.** Aperta una volta, funziona anche senza.
-- **Niente da installare e nessun server.** Gli appunti restano sul telefono finché non li salvi.
-- **Le promesse vanno nel calendario** di Outlook, Google o del telefono, che avvisa il giorno prima.
-- **Più colleghi, un elenco solo:** in ufficio si uniscono gli appunti di tutti, senza doppioni.
-- **Senza un sì non si scrive:** se il cliente ha detto no, o nessuno gliel'ha chiesto, l'email non viene preparata.
+![Lista operativa con richieste, responsabili, record CRM e prossima azione](assets/anteprima.png)
 
-![Il follow-up: ogni contatto con chi lo segue, il motivo e la prossima azione](assets/follow-up.png)
+**[Scarica il foglio](riconciliazione-evento.xlsx?raw=true)** · [Come leggerlo e riusarlo](post-evento.md)
 
-## Perché non basta il CRM
+## Perimetro e verifica
 
-HubSpot e Salesforce dicono da quale fiera arriva un contatto. Per dire quanto ha ordinato devono ricevere gli ordini dal gestionale, e spesso quel collegamento non c'è. Anche quando c'è, restano tre domande che qui hanno una regola scritta:
+- **Stand.** Più giorni e più aree, fino a 150 turni e 300 gruppi. Un operatore alla volta conferma gli spostamenti. [Collaudo del desk](fiera/verifica-excel.ps1): 62 controlli.
+- **Post-evento.** Fino a 500 iscrizioni o contatti, 500 ingressi e 5.000 contatti CRM. Il collaudo ricalcola 26 pratiche, controlla cinque liste CSV e prova modifiche ai dati e alle regole. [Collaudo del follow-up](verifica-post-evento.ps1)
+- **Fuori dai fogli.** Due postazioni che modificano insieme la stessa agenda, l’invio delle email e l’aggiornamento del CRM: i fogli preparano le liste, non le spediscono. Fornitori, budget e logistica sono fuori dal perimetro dei due casi.
 
-- **Era già cliente?** Allora l'ordine non è merito della fiera.
-- **L'ordine è stato annullato, o ha una nota di credito?** Allora vale meno di quello che sembra.
-- **Non si capisce?** Il foglio non indovina: scrive la domanda e chi deve rispondere.
-
-## Le prove
-
-| Cosa | Controlli |
-| --- | ---: |
-| Pagina dello stand, le regole | 9 |
-| Righe copiate dalla pagina, che nel foglio 2 arrivano alla persona giusta | 7 |
-| Agenda dello stand, in Excel | 62 |
-| Follow-up, in Excel | 322 |
-| Ordini, con LibreOffice: 23 contatti della fiera, 60 casi difficili, cambi di dati e regole | 405 |
-
-I due in Excel si ripetono con `verifica-excel.ps1` su Windows. Gli altri girano ovunque: `node --test tests/*.test.mjs`, `python prove/verifica_stand.py`, `python prove/verifica_ordini.py`.
-
-## Dove si ferma
-
-- Gli appunti stanno solo sul telefono: se si perde, si perdono. Vanno salvati ogni sera.
-- Dice che un'azienda era nuova e ha ordinato dopo. **Non dimostra** che abbia ordinato grazie alla fiera.
-- Conta gli ordini entro 180 giorni. Per macchine con trattative più lunghe il numero si alza nelle *Regole*.
-- 300 contatti, 500 contatti del CRM e 1.000 ordini per volta. Oltre, serve un collegamento fra i programmi.
-- Prepara le liste. Non manda email e non scrive nel CRM.
-
-Regole, dati e casi li ho decisi e controllati io; formule e script li ho scritti con l'aiuto dell'AI. Licenza MIT.
+**Una prova su un evento reale.** Con chi ha gestito un evento, riprenderei tre cambi di orario già chiusi, usando dati anonimizzati. Confronterei il turno proposto e gli avvisi rimasti aperti con le decisioni effettive del desk. Per il follow-up, farei verificare a un commerciale la destinazione di un piccolo campione di richieste e annoterei i casi in cui sceglierebbe diversamente.

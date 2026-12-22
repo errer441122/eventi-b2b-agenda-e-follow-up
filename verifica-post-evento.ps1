@@ -1,4 +1,4 @@
-﻿param([string]$WorkbookPath = (Join-Path $PSScriptRoot 'follow-up.xlsx'))
+﻿param([string]$WorkbookPath = (Join-Path $PSScriptRoot 'riconciliazione-evento.xlsx'))
 
 $ErrorActionPreference = 'Stop'
 $folder = $PSScriptRoot
@@ -22,7 +22,7 @@ try {
         $script:checks++
     }
     function Row([int]$r) { $app.Calculate(); return @(1..9 | ForEach-Object { $summary.Cells.Item($r, $_).Text }) }
-    Check 'Sheets' $book.Worksheets.Count 7
+    Check 'Sheets' $book.Worksheets.Count 6
     Check 'Filter' $summary.ListObjects.Item(1).ShowAutoFilter $true
 
     # Le liste pubblicate in liste/ coincidono con il foglio
@@ -71,13 +71,7 @@ try {
     Check 'Country without an owner' (Row 29)[3] 'Coda Sales'
     Check 'Stand contact already in the CRM' "$((Row 31)[3])|$((Row 31)[5])" 'Sara Neri|C-016'
     Check 'Unknown request' (Row 32)[4] 'Richiesta da verificare'
-    Check 'Trimmed email' (Row 19)[1] 'marta@lambda.example'
-
-    # L'elenco per il foglio degli ordini: solo chi c'era davvero, con evento, data e partita IVA
-    $ord = $book.Worksheets.Item('Per gli ordini')
-    Check 'Orders list rows' $app.WorksheetFunction.CountIf($ord.Range('A6:A505'), '?*') 23
-    Check 'Orders list first row' (@(1..9 | ForEach-Object { $ord.Cells.Item(6, $_).Text }) -join '|') 'T-0001|12/05/2026|Fiera di Bologna 2026|evento|Ada|ada@alfa.example|Azienda Alfa|01234500005|sì'
-    Check 'Absent people are not in the orders list' $app.WorksheetFunction.CountIf($ord.Range('A6:A505'), 'T-0004') 0
+    Check 'Trimmed email' (Row 19)[1] 'marta@example.org'
 
     # Contatto esistente: il rifiuto espresso allo stand sospende il follow-up.
     $reg.Range('I29').Value2 = 'No'
@@ -110,9 +104,9 @@ try {
     $crm.Range('C6').Value2 = 'Confermato'
 
     # Email corretta in Presenze: la pratica passa a Sales, al commerciale del paese
-    $att.Range('B10').Value2 = 'giada@eta.example'
+    $att.Range('B10').Value2 = 'giada@example.org'
     Check 'Confirmed email' "$((Row 15)[2])|$((Row 15)[3])" 'Sales|Sara Neri'
-    $att.Range('B10').Value2 = 'giada.ufficio@eta.example'
+    $att.Range('B10').Value2 = 'giada.ufficio@example.org'
 
     # Regola assenti: invio della registrazione a chi aveva il permesso
     $rules.Range('A28').Value2 = 'Marketing'
@@ -149,14 +143,14 @@ try {
     # Nuova pratica incollata da un export: paese scritto in minuscolo e con spazi
     $reg.Range('A31').Value2 = 'T-0020'
     $reg.Range('B31').Value2 = 'Alex'
-    $reg.Range('C31').Value2 = 'alex@alex.example'
+    $reg.Range('C31').Value2 = 'alex@example.org'
     $reg.Range('D31').Value2 = 'Iscritto'
     $reg.Range('E31').Value2 = 'Demo'
     $reg.Range('H31').Value2 = '  germania '
     $att.Range('A23').Value2 = 'T-0020'
-    $att.Range('B23').Value2 = 'alex@alex.example'
+    $att.Range('B23').Value2 = 'alex@example.org'
     $crm.Range('A22').Value2 = 'C-017'
-    $crm.Range('B22').Value2 = 'alex@alex.example'
+    $crm.Range('B22').Value2 = 'alex@example.org'
     $crm.Range('C22').Value2 = 'Confermato'
     $app.CalculateFullRebuild()
     $alex = Row 33
