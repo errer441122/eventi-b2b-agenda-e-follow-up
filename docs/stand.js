@@ -36,7 +36,8 @@ const riga = (s, n = 200) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0
 function pulita(x) {
   const n = Object.fromEntries(CAMPI.map((c) => [c, riga(x?.[c], c === "parole" ? 600 : 200)]));
   if (!Object.hasOwn(CHIEDI, n.richiesta)) n.richiesta = "Offerta"; if (!LINGUE.includes(n.lingua)) n.lingua = "it"; if (!Object.hasOwn(PROMESSE, n.promessa)) n.promessa = "";
-  for (const c of ["entro", "fatta"]) if (!/^\d{4}-\d\d-\d\d$/.test(n[c])) n[c] = ""; if (!["Sì", "No"].includes(n.consenso)) n.consenso = "";
+  for (const c of ["entro", "fatta"]) if (!/^\d{4}-\d\d-\d\d$/.test(n[c])) n[c] = ""; n.consenso = { "sì": "Sì", si: "Sì", yes: "Sì", no: "No" }[n.consenso.toLowerCase()] || "";
+  if (!/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(n.modificata) || n.modificata > new Date().toISOString()) n.modificata = "";     // un orologio sbagliato non deve vincere sempre
   n.dati = Object.fromEntries(Object.keys(CHIEDI[n.richiesta]).map((c) => [c, riga(x?.dati?.[c])])); return n;
 }
 const giorno = (iso, lingua) => iso.split("-").reverse().join(lingua === "de" ? "." : "/"), metti = (s, ...x) => s.replace(/\{(\d)\}/g, (_, i) => x[i]);
@@ -50,7 +51,7 @@ function manca(n) {
 }
 // l'email della sera, nella lingua del cliente. Se non si può scrivere, dice perché
 function email(n) {
-  if (n.consenso === "No") return { perche: "consenso" }; if (!valida(n.email)) return { perche: "email" };
+  if (n.consenso !== "Sì") return { perche: n.consenso === "No" ? "consenso" : "chiedi" }; if (!valida(n.email)) return { perche: "email" };
   const i = LINGUE.indexOf(n.lingua), dati = manca(n).filter(([, , domanda]) => domanda), p = PROMESSE[n.promessa]?.[i + 1];
   return { a: n.email, oggetto: metti(TESTI.oggetto[i], p || EVENTO), testo: [`${TESTI.ciao[i]}${n.nome ? " " + n.nome : ""},`, "", TESTI.grazie[i][0].toUpperCase() + TESTI.grazie[i].slice(1), ...(n.parole ? [metti(TESTI.detto[i], n.parole.replace(/[.\s]+$/, ""))] : []), ...(p && n.entro ? [metti(TESTI.promesso[i], p, giorno(n.entro, n.lingua))] : []),
     ...(dati.length ? ["", TESTI.manca[i], ...dati.map((d) => "- " + d[2])] : []), "", TESTI.saluti[i], n.chi].join("\n").trim() };
@@ -62,8 +63,8 @@ function promesse(note, oggi) {
   return note.filter((n) => n.promessa && n.entro).map((n) => ({ n, cosa: PROMESSE[n.promessa][0], ritardo: giorni(n.entro, n.fatta || oggi), stato: n.fatta ? "fatta" : n.entro < oggi ? "ritardo" : n.entro === oggi ? "oggi" : "attesa" }))
     .sort((a, b) => (a.stato === "fatta") - (b.stato === "fatta") || a.n.entro.localeCompare(b.n.entro) || a.n.id.localeCompare(b.n.id));
 }
-// Le righe da incollare nel foglio «Iscrizioni» di follow-up.xlsx, colonne da A a J. Un testo che comincia con = + - @ sarebbe una formula.
-const perExcel = (note) => note.map((n) => [n.id, n.nome, n.email, "Allo stand", n.richiesta, "", n.azienda, n.paese, n.consenso, n.piva].map((v) => v.replace(/^[=+\-@\s]+/, "")).join("\t")).join("\n");
+// Le righe da incollare nel foglio «Iscrizioni» di follow-up.xlsx, colonne da A a J. Un testo che comincia con = + - @ sarebbe una formula, e le virgolette iniziali la nasconderebbero.
+const perExcel = (note) => note.map((n) => [n.id, n.nome, n.email, "Allo stand", n.richiesta, "", n.azienda, n.paese, n.consenso, n.piva].map((v) => v.replace(/^["'=+\-@\s]+/, "")).join("\t")).join("\n");
 // Le promesse come appuntamenti: si aprono in Outlook, Google e sul telefono, che avvisa la mattina prima
 function calendario(note, adesso) {
   const t = (s) => s.replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n"), g = (iso, piu = 0) => new Date(Date.parse(iso) + piu * 864e5).toISOString().slice(0, 10).replace(/-/g, "");
@@ -71,10 +72,10 @@ function calendario(note, adesso) {
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//appunti dallo stand//IT", ...promesse(note, "").filter((p) => p.stato !== "fatta").flatMap(({ n, cosa }) => ["BEGIN:VEVENT", `UID:${n.id}@stand`, `DTSTAMP:${adesso.replace(/[-:]|\.\d+/g, "")}`, `DTSTART;VALUE=DATE:${g(n.entro)}`, `DTEND;VALUE=DATE:${g(n.entro, 1)}`,
     `SUMMARY:${t(`Promesso in fiera: ${cosa}, ${[n.nome, n.azienda].filter(Boolean).join(", ")}`)}`, `DESCRIPTION:${t([n.parole, n.email].filter(Boolean).join("\n"))}`, "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Promesso in fiera", "TRIGGER:-PT15H", "END:VALARM", "END:VEVENT"]), "END:VCALENDAR", ""].map(piega).join("\r\n");
 }
-// Gli appunti di più telefoni: la stessa nota si tiene una volta, nella versione più recente
+// Gli appunti di più telefoni: la stessa nota si tiene una volta, nella versione più recente. Un «No» al consenso resta «No», da qualunque telefono arrivi
 function unisci(mie, altre) {
   const m = new Map(mie.map((n) => [n.id, n])); let nuove = 0;
-  for (const x of Array.isArray(altre) ? altre.slice(0, 2000) : []) { const n = pulita(x); if (!n.id) continue; const c = m.get(n.id); if (!c) nuove++; if (!c || n.modificata > c.modificata) m.set(n.id, n); }
+  for (const x of Array.isArray(altre) ? altre.slice(0, 2000) : []) { const n = pulita(x); if (!n.id) continue; const c = m.get(n.id); if (!c) nuove++; const vince = !c || n.modificata > c.modificata ? n : c; m.set(n.id, [n, c].some((y) => y?.consenso === "No") ? { ...vince, consenso: "No" } : vince); }
   return { note: [...m.values()], nuove };
 }
 

@@ -30,7 +30,7 @@ Ogni passo prepara l'elenco per il successivo: si copia e si incolla.
 - **Niente da installare e nessun server.** Gli appunti restano sul telefono finché non li salvi.
 - **Le promesse vanno nel calendario** di Outlook, Google o del telefono, che avvisa il giorno prima.
 - **Più colleghi, un elenco solo:** in ufficio si uniscono gli appunti di tutti, senza doppioni.
-- **Chi ha detto no non riceve niente:** l'email non viene proprio preparata.
+- **Senza un sì non si scrive:** se il cliente ha detto no, o nessuno gliel'ha chiesto, l'email non viene preparata.
 
 ![Il follow-up: ogni contatto con chi lo segue, il motivo e la prossima azione](assets/follow-up.png)
 
@@ -46,7 +46,7 @@ HubSpot e Salesforce dicono da quale fiera arriva un contatto. Per dire quanto h
 
 | Cosa | Controlli |
 | --- | ---: |
-| Pagina dello stand: 8 prove sulle regole | 8 |
+| Pagina dello stand, le regole | 9 |
 | Righe copiate dalla pagina, che nel foglio 2 arrivano alla persona giusta | 7 |
 | Agenda dello stand, in Excel | 62 |
 | Follow-up, in Excel | 322 |
