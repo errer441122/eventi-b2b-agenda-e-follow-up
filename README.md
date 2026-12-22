@@ -1,24 +1,36 @@
 # Dalla fiera all'ordine
 
-> **In English:** three macro-free Excel workbooks that follow a trade-show contact from the stand to the order. (1) Stand diary: move a visit without losing the slot. (2) The day after: who calls whom, checking consent and CRM. (3) Months later: which orders came from companies that were really new, matched on VAT number across event list, CRM and ERP. All data is invented; 789 automated checks.
+> **In English:** follow a trade-show contact from the stand to the order. (1) At the stand, a phone page that works offline says what to ask before the visitor leaves, prepares the evening email with their own words in Italian, English or German, and shows which promises are late. (2) The day after, an Excel workbook says who calls whom, checking consent and CRM. (3) Months later, another one says which orders came from companies that were really new. No server, no macros, no AI. All data is invented. [Try the page in English](https://errer441122.github.io/eventi-b2b-agenda-e-follow-up/?lang=en).
 
-**Il problema.** Una fiera costa decine di migliaia di euro. Mesi dopo qualcuno chiede: *quanti ordini ha portato?* L'elenco dei contatti è in un file, i clienti nel CRM, gli ordini nel gestionale. Nessuno dei tre lo sa.
+**Il problema.** Una fiera costa decine di migliaia di euro. Allo stand si promettono offerte, schede e telefonate, e la settimana dopo nessuno ha l'elenco. Mesi dopo qualcuno chiede: *quanti ordini ha portato?* I contatti sono in un file, i clienti nel CRM, gli ordini nel gestionale.
 
-**Un esempio.** Il 12 maggio Klaus passa allo stand e chiede un'offerta. Il giorno dopo il suo nome arriva a Elio, che segue la Germania. A settembre la sua azienda ordina 52.000 €, poi arriva una nota di credito da 4.000. Il foglio collega le tre cose con la partita IVA: 48.000 € da un'azienda nuova.
+**Un esempio.** Il 12 maggio Klaus passa allo stand e chiede un'offerta. Il telefono suggerisce di chiedergli il formato e i tempi, in tedesco, finché è lì. La sera l'email è pronta, con la sua frase: *«la nostra vecchia macchina fa solo 80 barrette al minuto»*. Gli abbiamo promesso l'offerta entro il 15: il 19 la pagina dice **in ritardo di 4 giorni**. Intanto il suo nome è già arrivato a Elio, che segue la Germania. A settembre la sua azienda ordina 52.000 €, poi arriva una nota di credito da 4.000. Il foglio collega le tre cose con la partita IVA: 48.000 € da un'azienda nuova.
+
+**[Prova la pagina per lo stand](https://errer441122.github.io/eventi-b2b-agenda-e-follow-up/?lang=it)** · [Scarica il foglio del giorno dopo](2-il-giorno-dopo/follow-up.xlsx?raw=true) · [Scarica il foglio degli ordini](3-mesi-dopo/ordini-dopo-evento.xlsx?raw=true)
+
+[![La pagina: a sinistra la nota, a destra cosa chiedere e l'email pronta](assets/stand.png)](https://errer441122.github.io/eventi-b2b-agenda-e-follow-up/?lang=it)
 
 [![Riepilogo: 141.500 euro di ordini dopo la fiera, di cui 78.700 da aziende davvero nuove, a fronte di 18.500 euro di costo](assets/ordini.png)](3-mesi-dopo/ordini-dopo-evento.xlsx?raw=true)
 
-> **I dati sono inventati.** Nessuna azienda ha ancora usato questi fogli. I numeri mostrano come funzionano, non un risultato.
+> **I dati sono inventati.** Nessuna azienda ha ancora usato la pagina o i fogli. I numeri mostrano come funzionano, non un risultato.
 
-## I tre fogli
+## I tre momenti
 
 | Quando | Cosa entra | Cosa esce |
 | --- | --- | --- |
-| **[1. Allo stand](1-allo-stand/)** · [scarica](1-allo-stand/agenda-demo.xlsx?raw=true) | Le visite prenotate | Un gruppo chiede di spostarsi: il primo turno libero, e chi resta da avvisare |
-| **[2. Il giorno dopo](2-il-giorno-dopo/)** · [scarica](2-il-giorno-dopo/follow-up.xlsx?raw=true) | Iscritti, ingressi, CRM | Chi chiama chi, chi riceve i materiali, chi non va contattato |
+| **1. Allo stand** · [la pagina](https://errer441122.github.io/eventi-b2b-agenda-e-follow-up/?lang=it), [l'agenda](1-allo-stand/) | Chi passa, cosa chiede, cosa gli promettiamo | Cosa chiedergli adesso, l'email della sera, le promesse in ritardo. L'agenda sposta un gruppo al primo turno libero |
+| **[2. Il giorno dopo](2-il-giorno-dopo/)** · [scarica](2-il-giorno-dopo/follow-up.xlsx?raw=true) | Gli appunti dello stand, iscritti, ingressi, CRM | Chi chiama chi, chi riceve i materiali, chi non va contattato |
 | **[3. Mesi dopo](3-mesi-dopo/)** · [scarica](3-mesi-dopo/ordini-dopo-evento.xlsx?raw=true) | I contatti del foglio 2, il CRM, gli ordini | Quanto hanno ordinato le aziende nuove, e quanto chi comprava già |
 
-Il foglio 2 prepara già l'elenco che serve al foglio 3: si copia e si incolla.
+Ogni passo prepara l'elenco per il successivo: si copia e si incolla.
+
+## Perché una pagina, e non una app
+
+- **In fiera la rete spesso non c'è.** Aperta una volta, funziona anche senza.
+- **Niente da installare e nessun server.** Gli appunti restano sul telefono finché non li salvi.
+- **Le promesse vanno nel calendario** di Outlook, Google o del telefono, che avvisa il giorno prima.
+- **Più colleghi, un elenco solo:** in ufficio si uniscono gli appunti di tutti, senza doppioni.
+- **Chi ha detto no non riceve niente:** l'email non viene proprio preparata.
 
 ![Il follow-up: ogni contatto con chi lo segue, il motivo e la prossima azione](assets/follow-up.png)
 
@@ -34,14 +46,17 @@ HubSpot e Salesforce dicono da quale fiera arriva un contatto. Per dire quanto h
 
 | Cosa | Controlli |
 | --- | ---: |
+| Pagina dello stand: 8 prove sulle regole | 8 |
+| Righe copiate dalla pagina, che nel foglio 2 arrivano alla persona giusta | 7 |
 | Agenda dello stand, in Excel | 62 |
 | Follow-up, in Excel | 322 |
 | Ordini, con LibreOffice: 23 contatti della fiera, 60 casi difficili, cambi di dati e regole | 405 |
 
-I primi due si ripetono con `verifica-excel.ps1` su Windows. Il terzo gira ovunque: `python prove/verifica_ordini.py`.
+I due in Excel si ripetono con `verifica-excel.ps1` su Windows. Gli altri girano ovunque: `node --test tests/*.test.mjs`, `python prove/verifica_stand.py`, `python prove/verifica_ordini.py`.
 
 ## Dove si ferma
 
+- Gli appunti stanno solo sul telefono: se si perde, si perdono. Vanno salvati ogni sera.
 - Dice che un'azienda era nuova e ha ordinato dopo. **Non dimostra** che abbia ordinato grazie alla fiera.
 - Conta gli ordini entro 180 giorni. Per macchine con trattative più lunghe il numero si alza nelle *Regole*.
 - 300 contatti, 500 contatti del CRM e 1.000 ordini per volta. Oltre, serve un collegamento fra i programmi.

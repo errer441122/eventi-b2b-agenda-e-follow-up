@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appunti dallo stand</title>
+<meta name="description" content="Per chi sta allo stand: il telefono dice cosa chiedere prima che il cliente se ne vada, prepara l'email della sera con le sue parole e ricorda le promesse. Funziona senza rete.">
+<link rel="preload" href="fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stile.css">
+<style>
+label { display: block; font-weight: 600; margin: 12px 0 5px; }
+input, textarea, select { width: 100%; font: 400 16px/1.4 var(--sans); color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; min-height: 44px; } textarea { min-height: 84px; resize: vertical; }
+.due { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; } .due > div { min-width: 0; }
+.righe { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; } .righe .btn { font-weight: 400; }
+#modulo { display: block; } .flow { grid-template-columns: repeat(3, 1fr) !important; } #avviso { white-space: normal; }
+.chiedi { list-style: none; margin: 0 0 22px; padding: 0; } .chiedi li { padding: 9px 0; border-top: 1px solid var(--line); } .chiedi span { display: block; color: var(--muted); }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 400 15px/1.5 var(--sans); background: var(--band); padding: 14px 16px; margin: 0 0 10px; }
+.piccolo { color: var(--muted); font-size: 14.5px; } td .btn { padding: 5px 11px; }
+@media (max-width: 620px) { .due { grid-template-columns: 1fr; } .flow { grid-template-columns: 1fr !important; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b data-i18n="brand">Appunti dallo stand</b><nav data-i18n="nav"><a href="#nota">La nota</a><a href="#promesse">Le promesse</a><a href="#fogli">Dopo la fiera</a><a href="https://github.com/errer441122/eventi-b2b-agenda-e-follow-up">GitHub</a></nav>
+<div class="lang-switch" role="group" aria-label="Lingua / Language"><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="it" aria-pressed="false">IT</button></div></div></header>
+<main class="wrap">
+<h1 data-i18n="h1">Cosa chiedere al cliente prima che se ne vada</h1>
+<p class="sub" data-i18n="intro">Klaus è allo stand e vuole un'offerta. Il telefono dice cosa manca per farla, finché è lì. La sera l'email è pronta, con le sue parole. E se gli abbiamo promesso qualcosa entro venerdì, sabato si vede.</p>
+<p class="tag nota" id="avviso"></p>
+<div class="righe"><button class="btn" type="button" id="vuoto"></button></div>
+
+<section id="nota">
+<h2 data-i18n="nota_h">La nota</h2>
+<div class="righe" id="elenco"></div>
+<div class="duo"><form id="modulo" autocomplete="off" onsubmit="return false"></form>
+<div aria-live="polite"><h3 data-i18n="chiedi_h">Chiediglielo adesso</h3><ul class="chiedi" id="chiedi"></ul><h3 data-i18n="email_h">L'email di stasera</h3><div id="email"></div></div></div>
+</section>
+
+<section id="promesse">
+<h2 data-i18n="prom_h">Le promesse</h2>
+<p class="sub" data-i18n="prom_sub">Prima quelle in ritardo. In ufficio si uniscono gli appunti di tutti i telefoni e si vede chi aspetta ancora.</p>
+<div class="scroll" style="max-height:none"><table><thead data-i18n="prom_th"><tr><th>A chi</th><th>Cosa</th><th>Entro</th><th>Chi</th><th></th></tr></thead><tbody id="tab"></tbody></table></div>
+</section>
+
+<section id="fogli">
+<h2 data-i18n="fogli_h">Dopo la fiera</h2>
+<div class="righe"><button class="btn" type="button" id="excel" data-i18n="b_excel">Copia per Excel</button><button class="btn" type="button" id="ics" data-i18n="b_ics">Promesse nel calendario</button><button class="btn" type="button" id="manda" data-i18n="b_manda">Salva i miei appunti</button><button class="btn" type="button" id="apri" data-i18n="b_apri">Unisci quelli dei colleghi</button><button class="btn" type="button" id="cancella" data-i18n="b_canc">Cancella tutto</button><input type="file" id="file" accept="application/json,.json" multiple hidden></div>
+<p class="piccolo" id="fatto" role="status"></p>
+<ol class="flow" data-i18n="flow"><li><b>1. Allo stand</b>Questa pagina, anche senza rete.</li><li><b>2. Il giorno dopo</b>Si incolla in <a href="https://github.com/errer441122/eventi-b2b-agenda-e-follow-up/tree/main/2-il-giorno-dopo">follow-up.xlsx</a>: chi chiama chi, dopo aver guardato CRM e consensi.</li><li><b>3. Mesi dopo</b>In <a href="https://github.com/errer441122/eventi-b2b-agenda-e-follow-up/tree/main/3-mesi-dopo">ordini-dopo-evento.xlsx</a>: quali ordini vengono da aziende nuove.</li></ol>
+<h3 data-i18n="lim_h">Dove si ferma</h3>
+<ul class="plain" data-i18n="lim"><li><b>Gli appunti stanno solo su questo telefono.</b> Se lo perdi, li perdi: salvali ogni sera.</li><li><b>Non manda email.</b> La apre nel tuo programma: controlli e invii tu.</li><li><b>Senza rete funziona dalla seconda volta.</b> Aprila una volta prima di partire.</li><li><b>Nessuna azienda l'ha ancora usata in fiera.</b> Le persone dell'esempio sono inventate.</li></ul>
+</section>
+</main>
+<footer><div class="wrap" data-i18n="footer">Riccardo Capanna, studente di Digital Marketing. Regole e prove decise da me; il codice l'hanno scritto assistenti AI. <a href="https://github.com/errer441122">GitHub</a> · <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a></div><div class="wrap"><details class="privacy"><summary>Privacy</summary><div data-i18n="privacy"><p>Niente cookie, statistiche o pubblicità: io non ricevo dati su chi visita. La pagina è ospitata su GitHub Pages, quindi quando la apri GitHub (GitHub, Inc.) riceve il tuo indirizzo IP e lo conserva per sicurezza, come <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">spiega GitHub</a>.</p><p>Se scegli una lingua (con i pulsanti EN/IT o da un link), la scelta resta salvata solo nel tuo browser (localStorage, <code>portfolio_lang</code>); la cancelli eliminando i dati di questo sito.</p><p>Quello che scrivi nella pagina resta nel tuo browser.</p><p>Titolare del trattamento: Riccardo Capanna, <a href="mailto:236648994+errer441122@users.noreply.github.com">236648994+errer441122@users.noreply.github.com</a> (anche su <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>). Base giuridica: legittimo interesse a mostrare questo portfolio e a far funzionare gli strumenti che usi (art. 6, par. 1, lett. f GDPR). A quell'indirizzo puoi chiedere accesso, rettifica, cancellazione, limitazione od opposizione (artt. 15-21 GDPR); io non conservo dati su di te, quindi per i registri di GitHub rivolgiti direttamente a loro. Puoi anche presentare reclamo al <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>. Aggiornata il 22 dicembre 2026.</p><p>Gli appunti che scrivi restano nella memoria di questo browser, finché non premi «Cancella tutto». Sono dati di altre persone: valgono le regole della tua azienda.</p></div></details></div></footer>
+<script src="pagina.js"></script><script src="stand.js"></script>
+<script>
+"use strict";
+const EN = {
+  titolo: "Trade-show stand notes", brand: "Trade-show stand notes", nav: `<a href="#nota">The note</a><a href="#promesse">Promises</a><a href="#fogli">After the show</a><a href="https://github.com/errer441122/eventi-b2b-agenda-e-follow-up">GitHub</a>`,
+  h1: "What to ask customers before they walk away", intro: "Klaus is at the stand and wants a quote. The phone says what is missing to prepare it, while Klaus is still there. In the evening the email is ready, with the customer's own words. And if something was promised by Friday, on Saturday it shows.",
+  nota_h: "The note", chiedi_h: "Ask now", email_h: "Tonight's email", prom_h: "Promises", prom_sub: "Late ones first. Back in the office, the notes from every phone are merged and you see who is still waiting.", prom_th: "<tr><th>To</th><th>What</th><th>By</th><th>Who</th><th></th></tr>",
+  fogli_h: "After the show", b_excel: "Copy for Excel", b_ics: "Promises to calendar", b_manda: "Save my notes", b_apri: "Merge colleagues' notes", b_canc: "Delete everything",
+  flow: `<li><b>1. At the stand</b>This page, even offline.</li><li><b>2. The day after</b>Paste into <a href="https://github.com/errer441122/eventi-b2b-agenda-e-follow-up/tree/main/2-il-giorno-dopo">follow-up.xlsx</a>: who calls whom, after checking CRM and consent.</li><li><b>3. Months later</b>In <a href="https://github.com/errer441122/eventi-b2b-agenda-e-follow-up/tree/main/3-mesi-dopo">ordini-dopo-evento.xlsx</a>: which orders come from new companies.</li>`,
+  lim_h: "Where it stops", lim: `<li><b>Notes live only on this phone.</b> Lose it and you lose them: save them every evening.</li><li><b>It does not send email.</b> It opens it in your mail program: you check and send.</li><li><b>Offline works from the second visit.</b> Open it once before you leave.</li><li><b>No company has used it at a show yet.</b> The people in the example are invented. The workbooks are in Italian.</li>`,
+  footer: `Riccardo Capanna, Digital Marketing student. I set the rules and the tests; AI assistants wrote the code. <a href="https://github.com/errer441122">GitHub</a> · <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>`,
+  privacy: `<p>No cookies, no analytics, no ads: I receive no data about visitors. The page is hosted on GitHub Pages, so when you open it GitHub (GitHub, Inc.) receives your IP address and stores it for security, as <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection">GitHub explains</a>.</p><p>If you choose a language (with the EN/IT buttons or a link), the choice is saved only in your browser (localStorage, <code>portfolio_lang</code>); clearing this site's data deletes it.</p><p>What you type in the page stays in your browser.</p><p>Data controller: Riccardo Capanna, <a href="mailto:236648994+errer441122@users.noreply.github.com">236648994+errer441122@users.noreply.github.com</a> (also on <a href="https://www.linkedin.com/in/riccardo-capanna-039a43415/">LinkedIn</a>). Legal basis: legitimate interest in showing this portfolio and running the tools you use (GDPR Art. 6(1)(f)). At that address you can ask for access, rectification, erasure, restriction or objection (GDPR Arts. 15-21); I keep no data about you, so for GitHub's logs ask them directly. You can also complain to your data protection authority (in Italy, the <a href="https://www.garanteprivacy.it/">Garante</a>). Updated 22 December 2026.</p><p>The notes you write stay in this browser until you press “Delete everything”. They are other people's data: your company's rules apply.</p>`,
+};
+const P = {
+  it: { esempio: "Esempio inventato: oggi è il 19 maggio 2026, una settimana dopo la fiera.", vuoto: "Comincia con i tuoi appunti", nuova: "+ Nuova nota", senza: "senza nome", niente: "Hai tutto.", dillo: "Chiedi: ", consenso: "Ha detto no: niente email.", email: "Manca un indirizzo valido.", apri: "Apri nella posta", copia: "Copia", copiato: "Copiato.", fatta: "Fatto", disfa: "Annulla", righe: (n) => `${n} righe copiate: incollale nel foglio «Iscrizioni», dalla colonna A.`, unite: (n) => `${n} note nuove aggiunte.`, male: "Questo file non contiene appunti.", sicuro: "Cancello tutti gli appunti da questo telefono?", nessuna: "Nessuna promessa segnata.",
+    stato: { ritardo: (n) => `in ritardo di ${n} ${n === 1 ? "giorno" : "giorni"}`, oggi: () => "oggi", attesa: () => "in tempo", fatta: () => "mantenuta" }, scegli: "Scegli", altro: "Altro paese",
+    campi: { nome: "Nome", azienda: "Azienda", email: "Email", paese: "Paese", lingua: "Lingua", richiesta: "Cosa vuole", parole: "Con parole sue (puoi dettare)", promessa: "Cosa gli prometti", entro: "Entro", consenso: "Possiamo ricontattarlo?", chi: "Chi lo segue", piva: "Partita IVA, se la sai" } },
+  en: { esempio: "Invented example: today is 19 May 2026, a week after the show.", vuoto: "Start with your own notes", nuova: "+ New note", senza: "no name", niente: "You have everything.", dillo: "Ask: ", consenso: "They said no: no email.", email: "A valid address is missing.", apri: "Open in mail", copia: "Copy", copiato: "Copied.", fatta: "Done", disfa: "Undo", righe: (n) => `${n} rows copied: paste them into the “Iscrizioni” sheet, from column A.`, unite: (n) => `${n} new notes added.`, male: "This file has no notes in it.", sicuro: "Delete all the notes from this phone?", nessuna: "No promises recorded.",
+    stato: { ritardo: (n) => `${n} ${n === 1 ? "day" : "days"} late`, oggi: () => "today", attesa: () => "on time", fatta: () => "kept" }, scegli: "Choose", altro: "Other country",
+    campi: { nome: "Name", azienda: "Company", email: "Email", paese: "Country", lingua: "Language", richiesta: "What they want", parole: "In their own words (you can dictate)", promessa: "What you promise", entro: "By", consenso: "May we contact them?", chi: "Who follows up", piva: "VAT number, if you know it" } } };
+const INGLESE = { Offerta: "Quote", Demo: "Demo", "Visita in sede": "Visit to our site", Materiali: "Brochures", Italia: "Italy", Svizzera: "Switzerland", Austria: "Austria", Germania: "Germany", Spagna: "Spain", Francia: "France", "Sì": "Yes", No: "No", Prodotto: "Product", Formato: "Pack", "Velocità": "Speed", Tempi: "When needed", Quando: "When", "Quante persone": "How many people", Macchina: "Machine", "Consenso a ricontattare": "Permission to contact", "Le sue parole": "Their own words", "Cosa abbiamo promesso, ed entro quando": "What we promised, and by when", Paese: "Country", "mandare l'offerta": "send the quotation", "mandare la scheda tecnica": "send the data sheet", telefonare: "call", "proporre due date": "suggest two dates", "provare i suoi campioni": "test their samples" };
+const d = (s) => (LANG === "en" ? INGLESE[s] || s : s);
+const ESEMPIO = [
+  { id: "INT-0101", chi: "Elio Riva", nome: "Klaus", azienda: "Azienda Rho", email: "klaus@rho.example", paese: "Germania", lingua: "de", piva: "DE000000012", richiesta: "Offerta", dati: { prodotto: "Müsliriegel", velocita: "200 al minuto" }, parole: "Unsere alte Maschine schafft nur 80 Riegel pro Minute", promessa: "offerta", entro: "2026-05-15", consenso: "Sì" },
+  { id: "INT-0102", chi: "Paola Gatti", nome: "Lucía", azienda: "Azienda Sigma", email: "lucia@sigma.example", paese: "Spagna", lingua: "en", richiesta: "Demo", dati: { prodotto: "biscuits" }, parole: "The film breaks every time we change format", promessa: "date", entro: "2026-05-19", consenso: "Sì" },
+  { id: "INT-0105", chi: "Sara Neri", nome: "Pietro", azienda: "Azienda Phi", email: "pietro@phi.example", paese: "Italia", lingua: "it", richiesta: "Visita in sede", dati: { quando: "prima settimana di giugno", persone: "3" }, parole: "Vorrei vedere come cambiate formato, da noi ci vuole un'ora", promessa: "telefonata", entro: "2026-05-22", fatta: "2026-05-18", consenso: "Sì" },
+  { id: "INT-0103", chi: "Paola Gatti", nome: "Hugo", azienda: "Azienda Tau", email: "hugo@tau.example", paese: "Francia", lingua: "en", richiesta: "Materiali", dati: { macchina: "FW-300" }, parole: "Just looking around", consenso: "No" },
+].map(pulita);
+const CHIAVE = "appunti-stand", oggiVero = () => { const t = new Date(); return new Date(t - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+let mie = null; try { const x = JSON.parse(localStorage.getItem(CHIAVE)); if (Array.isArray(x)) mie = x.map(pulita); } catch {}
+let note = mie || ESEMPIO, attiva = note[0]?.id;
+const vera = () => note !== ESEMPIO, oggi = () => (vera() ? oggiVero() : "2026-05-19");
+const salva = () => { if (vera()) try { localStorage.setItem(CHIAVE, JSON.stringify(note)); } catch (e) { $("fatto").textContent = String(e.message); } };
+const nuova = () => { const n = pulita({ id: "INT-" + Date.now().toString(36).slice(-6).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase(), chi: note.at(-1)?.chi, lingua: "it" }); note.push(n); attiva = n.id; salva(); disegna(); };
+const scelte = (campo, valori, v) => { const s = el("select", { name: campo }, el("option", { value: "" }, P[LANG].scegli), ...valori.map(([x, t]) => el("option", { value: x }, t))); s.value = v; return s; };
+const copia = async (t, detto) => { try { await navigator.clipboard.writeText(t); $("fatto").textContent = detto; } catch (e) { $("fatto").textContent = String(e.message); } };
+const scarica = (nome, tipo, t) => { const a = el("a", { href: URL.createObjectURL(new Blob([t], { type: tipo })), download: nome }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+
+function modulo(n) {
+  const c = P[LANG].campi, campo = (nome, input) => { input.name = nome; input.id = "c-" + nome; return el("div", {}, el("label", { htmlFor: input.id }, c[nome] || d(CHIEDI[n.richiesta][nome.slice(5)]?.[0])), input); }, testo = (nome, type = "text") => campo(nome, el("input", { type, value: n[nome] }));
+  const paese = el("input", { value: d(n.paese) }); paese.setAttribute("list", "paesi");
+  $("modulo").replaceChildren(el("div", { className: "due" }, testo("nome"), testo("azienda"), testo("email", "email"), campo("paese", paese), campo("richiesta", scelte("richiesta", Object.keys(CHIEDI).map((r) => [r, d(r)]), n.richiesta)), campo("lingua", scelte("lingua", [["it", "Italiano"], ["en", "English"], ["de", "Deutsch"]], n.lingua))),
+    campo("parole", el("textarea", { value: n.parole })), el("div", { className: "due" }, ...Object.keys(CHIEDI[n.richiesta]).map((k) => campo("dati." + k, el("input", { value: n.dati[k] }))), campo("promessa", scelte("promessa", Object.entries(PROMESSE).map(([k, v]) => [k, d(v[0])]), n.promessa)), testo("entro", "date"), campo("consenso", scelte("consenso", ["Sì", "No"].map((x) => [x, d(x)]), n.consenso)), testo("chi"), testo("piva")),
+    el("datalist", { id: "paesi" }, ...PAESI.map((x) => el("option", { value: d(x) }))));
+}
+function risultati() {
+  const p = P[LANG], n = note.find((x) => x.id === attiva), m = n ? manca(n) : [];
+  $("elenco").replaceChildren(...note.map((x) => { const b = el("button", { className: "btn", type: "button" }, x.nome || x.azienda || p.senza); b.setAttribute("aria-pressed", String(x.id === attiva)); b.onclick = () => { attiva = x.id; disegna(); }; return b; }), ...(vera() ? [Object.assign(el("button", { className: "btn", type: "button" }, p.nuova), { onclick: nuova })] : []));
+  $("chiedi").replaceChildren(...(m.length ? m.map(([, nome, domanda]) => el("li", {}, el("b", {}, d(nome)), domanda ? el("span", {}, "“" + domanda + "”") : "")) : [el("li", {}, el("b", {}, p.niente))]));
+  if (n) { const e = email(n); $("email").replaceChildren(...(e.perche ? [el("p", {}, p[e.perche])] : [el("pre", {}, `${e.oggetto}\n\n${e.testo}`), el("a", { className: "btn", href: `mailto:${encodeURIComponent(e.a)}?subject=${encodeURIComponent(e.oggetto)}&body=${encodeURIComponent(e.testo.replace(/\n/g, "\r\n"))}` }, p.apri)])); }
+  const r = promesse(note, oggi());
+  $("tab").replaceChildren(...(r.length ? r.map((x) => { const b = el("button", { className: "btn", type: "button" }, x.n.fatta ? p.disfa : p.fatta); b.onclick = () => { x.n.fatta = x.n.fatta ? "" : oggi(); x.n.modificata = new Date().toISOString(); salva(); risultati(); }; return el("tr", {}, el("th", { scope: "row" }, [x.n.nome, x.n.azienda].filter(Boolean).join(", ") || p.senza), el("td", {}, d(x.cosa)), el("td", {}, x.n.entro.split("-").reverse().join("/") + " ", el("span", { className: "tag " + { ritardo: "ferma", oggi: "controlla", attesa: "nota", fatta: "invia" }[x.stato] }, p.stato[x.stato](x.ritardo))), el("td", {}, x.n.chi), el("td", {}, b)); }) : [el("tr", {}, el("td", { colSpan: 5 }, p.nessuna))]));
+}
+function disegna() {
+  const p = P[LANG], n = note.find((x) => x.id === attiva); $("avviso").hidden = $("vuoto").hidden = vera(); $("avviso").textContent = p.esempio; $("vuoto").textContent = p.vuoto; $("cancella").hidden = !vera();
+  if (n) modulo(n); risultati();
+}
+$("modulo").addEventListener("input", (e) => {
+  const n = note.find((x) => x.id === attiva), k = e.target.name, v = e.target.value; if (!k || !n) return;
+  if (k.startsWith("dati.")) n.dati[k.slice(5)] = v.trim(); else n[k] = k === "parole" ? v : v.trim();
+  if (k === "paese") n.paese = PAESI.find((x) => d(x).toLowerCase() === n.paese.toLowerCase()) || n.paese;
+  n.modificata = new Date().toISOString(); if (k === "richiesta") { Object.assign(n, pulita(n)); disegna(); $("c-richiesta").focus(); } else risultati(); salva();
+});
+$("vuoto").onclick = () => { note = []; nuova(); $("c-nome").focus(); };
+$("excel").onclick = () => copia(perExcel(note), P[LANG].righe(note.length));
+$("ics").onclick = () => scarica("promesse-fiera.ics", "text/calendar", calendario(note, new Date().toISOString()));
+$("manda").onclick = () => scarica(`appunti-${oggi()}.json`, "application/json", JSON.stringify(note, null, 1));
+$("apri").onclick = () => $("file").click();
+$("file").onchange = async (e) => { let nuove = 0, base = vera() ? note : [], male = false; for (const f of e.target.files) try { const j = JSON.parse(await f.text()); if (!Array.isArray(j)) throw 0; const r = unisci(base, j); base = r.note; nuove += r.nuove; } catch { male = true; } if (base.length) { note = base; attiva = note.some((n) => n.id === attiva) ? attiva : note[0].id; salva(); disegna(); } $("fatto").textContent = male ? P[LANG].male : P[LANG].unite(nuove); e.target.value = ""; };
+$("cancella").onclick = () => { if (!confirm(P[LANG].sicuro)) return; try { localStorage.removeItem(CHIAVE); } catch {} location.reload(); };
+if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+avvia(EN, disegna);
+</script>
+</body>
+</html>
