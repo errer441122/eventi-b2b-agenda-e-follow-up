@@ -90,3 +90,5 @@ L’ho provato su un account gratuito vero con contatti inventati: 9 contatti, 7
 - **Fuori dai fogli.** Due postazioni che modificano insieme la stessa agenda. Il passaggio a HubSpot si lancia a mano e finora ha scritto solo a indirizzi di prova. Fornitori, budget e logistica sono fuori dal perimetro dei due casi.
 
 **Una prova su un evento reale.** Con chi ha gestito un evento, riprenderei tre cambi di orario già chiusi, usando dati anonimizzati. Confronterei il turno proposto e gli avvisi rimasti aperti con le decisioni effettive del desk. Per il follow-up, farei verificare a un commerciale la destinazione di un piccolo campione di richieste e annoterei i casi in cui sceglierebbe diversamente.
+
+**Storia del progetto.** Qui i passaggi si vedono dal 27 dicembre 2026. Quelli precedenti, dal 22 novembre, sono in un repo privato perché contenevano dati da non pubblicare. Su richiesta li mostro.
