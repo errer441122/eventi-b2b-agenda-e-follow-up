@@ -1,0 +1,185 @@
+{
+ "adesso": "2027-03-09 09:45",
+ "turni": [
+  {
+   "id": "S01",
+   "giorno": "2027-03-09",
+   "ora": "10:00",
+   "area": "Sala demo A",
+   "capienza": 4,
+   "stato": "Aperto",
+   "referente": "Nora"
+  },
+  {
+   "id": "S02",
+   "giorno": "2027-03-09",
+   "ora": "10:30",
+   "area": "Sala demo A",
+   "capienza": 4,
+   "stato": "Aperto",
+   "referente": "Nora"
+  },
+  {
+   "id": "S03",
+   "giorno": "2027-03-09",
+   "ora": "11:00",
+   "area": "Sala demo A",
+   "capienza": 4,
+   "stato": "Aperto",
+   "referente": "Luca"
+  },
+  {
+   "id": "S04",
+   "giorno": "2027-03-09",
+   "ora": "11:30",
+   "area": "Sala demo A",
+   "capienza": 4,
+   "stato": "Sospeso",
+   "referente": "Luca"
+  },
+  {
+   "id": "S05",
+   "giorno": "2027-03-09",
+   "ora": "12:00",
+   "area": "Sala demo A",
+   "capienza": 6,
+   "stato": "Aperto",
+   "referente": "Ada"
+  },
+  {
+   "id": "S06",
+   "giorno": "2027-03-09",
+   "ora": "12:30",
+   "area": "Sala demo A",
+   "capienza": 2,
+   "stato": "Aperto",
+   "referente": "Ada"
+  },
+  {
+   "id": "S07",
+   "giorno": "2027-03-09",
+   "ora": "10:45",
+   "area": "Sala demo B",
+   "capienza": 8,
+   "stato": "Aperto",
+   "referente": "Marco"
+  },
+  {
+   "id": "S08",
+   "giorno": "2027-03-09",
+   "ora": "11:15",
+   "area": "Sala demo B",
+   "capienza": 6,
+   "stato": "Aperto",
+   "referente": "Marco"
+  },
+  {
+   "id": "S09",
+   "giorno": "2027-03-10",
+   "ora": "10:00",
+   "area": "Sala demo A",
+   "capienza": 4,
+   "stato": "Aperto",
+   "referente": "Nora"
+  },
+  {
+   "id": "S10",
+   "giorno": "2027-03-10",
+   "ora": "10:30",
+   "area": "Sala demo A",
+   "capienza": 4,
+   "stato": "Aperto",
+   "referente": "Nora"
+  }
+ ],
+ "gruppi": [
+  {
+   "id": "V101",
+   "nome": "Gruppo Salvia",
+   "persone": 3,
+   "turno": "S01",
+   "stato": "Confermata",
+   "invito": "Verificato",
+   "dettoV": "2027-03-09 10:00 Sala demo A",
+   "dettoR": "Nora Gruppo Salvia 3 2027-03-09 10:00 Sala demo A",
+   "note": ""
+  },
+  {
+   "id": "V102",
+   "nome": "Gruppo Cedro",
+   "persone": 2,
+   "turno": "S02",
+   "stato": "Confermata",
+   "invito": "Verificato",
+   "dettoV": "2027-03-09 10:30 Sala demo A",
+   "dettoR": "Nora Gruppo Cedro 2 2027-03-09 10:30 Sala demo A",
+   "note": ""
+  },
+  {
+   "id": "V103",
+   "nome": "Gruppo Acero",
+   "persone": 1,
+   "turno": "S03",
+   "stato": "Confermata",
+   "invito": "Verificato",
+   "dettoV": "2027-03-09 11:00 Sala demo A",
+   "dettoR": "Luca Gruppo Acero 1 2027-03-09 11:00 Sala demo A",
+   "note": ""
+  },
+  {
+   "id": "V104",
+   "nome": "Gruppo Larice",
+   "persone": 2,
+   "turno": "S05",
+   "stato": "Confermata",
+   "invito": "Da verificare",
+   "dettoV": "2027-03-09 12:00 Sala demo A",
+   "dettoR": "Ada Gruppo Larice 2 2027-03-09 12:00 Sala demo A",
+   "note": ""
+  },
+  {
+   "id": "V105",
+   "nome": "Gruppo Olmo",
+   "persone": 2,
+   "turno": "S02",
+   "stato": "Annullata",
+   "invito": "Verificato",
+   "dettoV": "2027-03-09 10:30 Sala demo A",
+   "dettoR": "Nora Gruppo Olmo 2 2027-03-09 10:30 Sala demo A",
+   "note": ""
+  },
+  {
+   "id": "V106",
+   "nome": "Gruppo Quercia",
+   "persone": 1,
+   "turno": "S06",
+   "stato": "Confermata",
+   "invito": "Verificato",
+   "dettoV": "2027-03-09 12:30 Sala demo A",
+   "dettoR": "Ada Gruppo Quercia 1 2027-03-09 12:00 Sala demo A",
+   "note": ""
+  },
+  {
+   "id": "V107",
+   "nome": "Gruppo Betulla",
+   "persone": 4,
+   "turno": "S07",
+   "stato": "Confermata",
+   "invito": "Verificato",
+   "dettoV": "2027-03-09 10:45 Sala demo B",
+   "dettoR": "Marco Gruppo Betulla 4 2027-03-09 10:45 Sala demo B",
+   "note": "Serve un interprete inglese"
+  },
+  {
+   "id": "V108",
+   "nome": "Gruppo Faggio",
+   "persone": 3,
+   "turno": "S09",
+   "stato": "Confermata",
+   "invito": "Verificato",
+   "dettoV": "2027-03-10 10:00 Sala demo A",
+   "dettoR": "Nora Gruppo Faggio 3 2027-03-10 10:00 Sala demo A",
+   "note": ""
+  }
+ ]
+}

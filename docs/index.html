@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stand agenda and follow-up</title>
+<meta name="description" content="For B2B trade shows: find a new slot when a group changes its mind, then see who calls whom after the show, and by when.">
+<meta property="og:title" content="Stand agenda and follow-up">
+<meta property="og:description" content="For B2B trade shows: find a new slot when a group changes its mind, then see who calls whom after the show, and by when.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<a class="salta" href="#lavoro" data-t="salta"></a>
+<header class="testata">
+  <strong data-t="nome"></strong>
+  <nav><a href="https://github.com/errer441122/eventi-b2b-agenda-e-follow-up" data-t="codice"></a><a id="lingua" href="#"></a></nav>
+</header>
+<main>
+  <section class="apre">
+    <h1 data-t="titolo"></h1>
+    <p data-t="sotto"></p>
+  </section>
+  <div class="schede" role="tablist" id="lavoro">
+    <button role="tab" id="tab-stand" aria-controls="stand" data-scheda="stand" data-t="tabStand"></button>
+    <button role="tab" id="tab-dopo" aria-controls="dopo" data-scheda="dopo" data-t="tabDopo"></button>
+  </div>
+  <section id="stand" role="tabpanel" aria-labelledby="tab-stand"></section>
+  <section id="dopo" role="tabpanel" aria-labelledby="tab-dopo" hidden></section>
+  <noscript>This page needs JavaScript. The two Excel workbooks are on GitHub.</noscript>
+  <section class="chiude">
+    <div><h2 data-t="excelT"></h2><p data-t="excelP"></p>
+      <p class="scarica"><a class="bottone" href="https://github.com/errer441122/eventi-b2b-agenda-e-follow-up/raw/main/fiera/agenda-demo.xlsx" data-t="excel1"></a><a class="bottone" href="https://github.com/errer441122/eventi-b2b-agenda-e-follow-up/raw/main/riconciliazione-evento.xlsx" data-t="excel2"></a></p></div>
+    <div><h2 data-t="veroT"></h2><p data-t="veroP"></p></div>
+  </section>
+</main>
+<footer><span>Riccardo Capanna</span><span data-t="piede"></span></footer>
+<div id="annuncio" class="nascosto" aria-live="polite"></div>
+<script src="regole.js"></script><script src="dati.js"></script><script src="testi.js"></script><script src="pagina.js"></script>
+</body>
+</html>
